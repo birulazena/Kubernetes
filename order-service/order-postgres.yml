@@ -1,0 +1,15 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: order-postgres
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.5
+  storage:
+    size: 500Mi
+  bootstrap:
+    initdb:
+      database: "order_service_db"
+      owner: "order_service_username"
+      secret:
+        name: order-postgres-secret

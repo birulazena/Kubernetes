@@ -1,0 +1,15 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: user-postgres
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.5
+  storage:
+    size: 500Mi
+  bootstrap:
+    initdb:
+      database: "user_service_db_docker"
+      owner: "user_service_db_name_docker"
+      secret:
+        name: user-postgres-secret

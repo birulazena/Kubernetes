@@ -1,0 +1,59 @@
+apiVersion: mongodbcommunity.mongodb.com/v1
+kind: MongoDBCommunity
+metadata:
+  name: payment-mongo
+spec:
+  members: 1
+  type: ReplicaSet
+  version: "8.2.4-ubi8"
+  security:
+    authentication:
+      modes: ["SCRAM"]
+  users:
+    - name: "root"
+      db: "admin"
+      passwordSecretRef:
+        name: payment-mongo-secrets
+      scramCredentialsSecretName: payment-mongo-root-scram
+      roles:
+        - name: clusterAdmin
+          db: admin
+        - name: userAdminAnyDatabase
+          db: admin
+        - name: readWriteAnyDatabase
+          db: admin
+    - name: "mongo_user"
+      db: "admin"
+      passwordSecretRef:
+        name: payment-mongo-user-secrets
+      scramCredentialsSecretName: payment-mongo-app-scram
+      roles:
+        - name: readWrite
+          db: payments_db
+        - name: dbAdmin
+          db: payments_db
+  statefulSet:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: mongod
+              image: mongodb/mongodb-community-server:8.2.4-ubi8
+              imagePullPolicy: IfNotPresent
+            - name: mongodb-agent
+              imagePullPolicy: IfNotPresent
+      volumeClaimTemplates:
+        - metadata:
+            name: data-volume
+          spec:
+            accessModes: ["ReadWriteOnce"]
+            resources:
+              requests:
+                storage: 500Mi
+        - metadata:
+            name: logs-volume
+          spec:
+            accessModes: ["ReadWriteOnce"]
+            resources:
+              requests:
+                storage: 500Mi
