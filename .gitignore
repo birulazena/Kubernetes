@@ -1,0 +1,12 @@
+/auth-service/auth-postgres-secrets.yml
+/auth-service/auth-secrets.yml
+/order-service/order-postgres-secrets.yml
+/order-service/order-secrets.yml
+/payment-service/mongo-rights.yml
+/payment-service/payment-mongo-secrets.yml
+/payment-service/payment-mongo-user-secrets.yml
+/payment-service/payment-secrets.yml
+/user-service/user-postgres-secrets.yml
+/user-service/user-secrets.yml
+/global-secrets.yml
+/kafka-secrets.yml
